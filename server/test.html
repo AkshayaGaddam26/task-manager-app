@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Test</title>
+</head>
+<body>
+
+  <h2>Add Task</h2>
+
+  <input type="text" id="title" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+
+  <script>
+    async function addTask() {
+      const title = document.getElementById("title").value;
+
+      const res = await fetch("http://localhost:5000/tasks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ title })
+      });
+
+      const data = await res.json();
+      console.log(data);
+      alert("Task Added!");
+    }
+  </script>
+
+</body>
+</html>
